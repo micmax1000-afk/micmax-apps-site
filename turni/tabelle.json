@@ -1,1 +1,29 @@
-PLACEHOLDER_JSON
+{
+ "formato": 1,
+ "versione": "2026.12.01",
+ "aggiornato": "2026-12-01",
+ "nota": "Addizionali regionali aggiornate dal Ministero dell’economia e delle finanze",
+ "fonte": "https://micmax-apps.netlify.app/tabelle-turni.html",
+ "tabelle": {
+  "stipendiAnnuiAttuale": {
+   "Agente": 20576.38,
+   "Agente Scelto": 21211.75,
+   "Assistente": 21896,
+   "Assistente Capo": 22775.75,
+   "Assistente Capo Coordinatore": 23753.25,
+   "Vice Sovrintendente": 22824.63,
+   "Sovrintendente": 23753.25,
+   "Sovrintendente Capo": 24290.88,
+   "Sovrintendente Capo Coordinatore": 25610.5,
+   "Vice Ispettore": 24584.13,
+   "Ispettore": 25610.5,
+   "Ispettore Capo": 26099.25,
+   "Ispettore Superiore": 26881.25,
+   "Sostituto Commissario": 28054.25,
+   "Sostituto Commissario Coordinatore": 28934,
+   "Vice Commissario": 26734.63,
+   "Commissario": 28934,
+   "Commissario Capo": 29422.75
+  }
+ }
+}
