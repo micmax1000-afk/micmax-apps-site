@@ -1,8 +1,8 @@
 {
  "formato": 1,
- "versione": "2026.12.4",
- "aggiornato": "2026-12-04",
- "nota": "Addizionali regionali aggiornate dal Ministero dell’economia e delle finanze",
+ "versione": "2026.12.10",
+ "aggiornato": "2026-12-10",
+ "nota": "D.P.R. 226/2026: Vice Ispettore corretto a 24.388,63 €; addizionali regionali aggiornate dal Ministero dell’economia e delle finanze",
  "fonte": "https://micmax-apps.netlify.app/tabelle-turni.html",
  "tabelle": {
   "stipendiAnnuiAttuale": {
@@ -15,7 +15,7 @@
    "Sovrintendente": 23753.25,
    "Sovrintendente Capo": 24290.88,
    "Sovrintendente Capo Coordinatore": 25610.5,
-   "Vice Ispettore": 24584.13,
+   "Vice Ispettore": 24388.63,
    "Ispettore": 25610.5,
    "Ispettore Capo": 26099.25,
    "Ispettore Superiore": 26881.25,
