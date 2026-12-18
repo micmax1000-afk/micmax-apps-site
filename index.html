@@ -8,12 +8,12 @@
 
   <meta
     name="description"
-    content="Portfolio dei progetti Android sviluppati da MicMax: Schengen Days, Turni e Diario Auto."
+    content="Portfolio dei progetti Android sviluppati da Creation Studio App: StampDays, Turni &amp; Accessorio PS e Diario Auto."
   />
   <meta name="theme-color" content="#08111f" />
   <link
     rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2362a8ff'/%3E%3Cstop offset='1' stop-color='%238b7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 46V18h6l10 14 10-14h6v28h-7V30l-9 12-9-12v16z' fill='white'/%3E%3C/svg%3E"
+    href="img/logo-creation-studio.svg"
   />
 
   <style>
@@ -96,14 +96,10 @@
     }
 
     .brand-icon {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white;
-      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
       box-shadow: 0 8px 24px rgba(98, 168, 255, 0.25);
     }
 
@@ -457,7 +453,7 @@
 
     .project-card.schengen { --accent: 255, 204, 0; }
     .project-card.turni { --accent: 58, 158, 235; }
-    .project-card.diario { --accent: 247, 148, 29; }
+    .project-card.diario { --accent: 38, 132, 196; }
 
     .app-icon {
       width: 76px;
@@ -771,6 +767,11 @@
         transition: none !important;
       }
     }
+    .project-sub { margin-top: 4px; color: var(--success); font-size: 0.9rem; font-weight: 700; }
+    .app-shot { width: 100%; height: 230px; margin-top: 20px; object-fit: cover; object-position: top; border: 1px solid var(--card-border); border-radius: 16px; }
+    .pill-play { border-color: transparent; background: #ffffff; color: #111827; font-weight: 800; }
+    .pill-play:hover { background: #e8eef7; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
   </style>
 </head>
 
@@ -791,7 +792,7 @@
   <header>
     <div class="container navbar">
       <a class="brand" href="#home" aria-label="Torna all'inizio" data-i18n-aria="backToTop">
-        <span class="brand-icon">M</span>
+        <img class="brand-icon" src="img/logo-creation-studio.svg" alt="" width="40" height="40" />
         <span>Creation Studio App</span>
       </a>
 
@@ -848,9 +849,9 @@
           <div class="stack">
             <img src="img/schengen.png" alt="" width="40" height="40" />
             <img src="img/turni.png" alt="" width="40" height="40" />
-            <img src="img/diario-auto.png" alt="" width="40" height="40" />
+            <img src="img/diario-auto.svg" alt="" width="40" height="40" />
           </div>
-          <span>Schengen Days · Turni · Diario Auto</span>
+          <span>StampDays · Turni · Diario Auto</span>
         </div>
       </div>
 
@@ -870,14 +871,14 @@
               <div class="screen-apps">
                 <div class="screen-app">
                   <img src="img/schengen.png" alt="" width="52" height="52" />
-                  Schengen
+                  StampDays
                 </div>
                 <div class="screen-app">
                   <img src="img/turni.png" alt="" width="52" height="52" />
                   Turni
                 </div>
                 <div class="screen-app">
-                  <img src="img/diario-auto.png" alt="" width="52" height="52" />
+                  <img src="img/diario-auto.svg" alt="" width="52" height="52" />
                   Diario Auto
                 </div>
               </div>
@@ -904,22 +905,26 @@
 
         <div class="projects">
           <article class="project-card schengen">
-            <img class="app-icon" src="img/schengen.png" alt="Icona di Schengen Days" data-i18n-alt="altSchengen" width="76" height="76" />
+            <img class="app-icon" src="img/schengen.png" alt="Icona di StampDays" data-i18n-alt="altSchengen" width="76" height="76" />
 
-            <h3>Schengen Days</h3>
+            <h3>StampDays</h3>
+            <p class="project-sub" data-i18n="schengenSub">Calcolatore Schengen 90/180</p>
 
             <p data-i18n="schengenDesc">
-              Un'app Android per aiutare a monitorare i giorni di permanenza
-              nell'area Schengen secondo la regola dei 90 giorni su 180.
+              Monitora i giorni di permanenza nell'area Schengen secondo la
+              regola dei 90 giorni su 180, con simulazione dei prossimi
+              viaggi e report PDF.
             </p>
 
+            <img class="app-shot" src="img/screenshot-stampdays.svg" alt="Schermata di StampDays" data-i18n-alt="shotStampDays" loading="lazy" />
             <div class="tags">
               <span class="tag">Android</span>
-              <span class="tag" data-i18n="tagDates">Calcolo date</span>
-              <span class="tag">Open source</span>
+              <span class="tag">10 lingue</span>
+              <span class="tag">PDF</span>
             </div>
 
             <div class="project-links">
+              <a class="pill pill-play" href="https://play.google.com/store/apps/details?id=schengendayscalculator.micmax1000_afk.twa" target="_blank" rel="noopener noreferrer">▶ Google Play</a>
               <a class="pill" href="https://github.com/micmax1000-afk/schengen-days" target="_blank" rel="noopener noreferrer">
                 <svg aria-hidden="true"><use href="#i-github" /></svg>
                 GitHub
@@ -935,25 +940,25 @@
             <img class="app-icon" src="img/turni.png" alt="Icona di Turni &amp; Accessorio PS" data-i18n-alt="altTurni" width="76" height="76" />
 
             <h3>Turni &amp; Accessorio PS</h3>
+            <p class="project-sub" data-i18n="turniSub">Turni, indennità e cedolino</p>
 
             <p data-i18n="turniDesc">
-              Turni a colori, indennità e cedolino simulato per il personale
-              della Polizia di Stato. Agenda, detta a voce, scadenze, note di
-              servizio, cambi con i colleghi e gestione veicolo. Link utili con
-              la normativa e la ricerca nelle leggi su Normattiva. Promemoria,
-              widget ed esportazione in Google Calendar. I dati restano sul
-              telefono.
+              Turni a colori, agenda, scadenze, note di servizio e cedolino
+              simulato per il personale della Polizia di Stato. I dati
+              restano sul telefono.
             </p>
 
             <p class="project-note" data-i18n="turniNote" hidden></p>
 
+            <img class="app-shot" src="img/screenshot-turni.svg" alt="Schermata di Turni &amp; Accessorio PS" data-i18n-alt="shotTurni" loading="lazy" />
             <div class="tags">
               <span class="tag">Android</span>
               <span class="tag" data-i18n="tagPlanning">Pianificazione</span>
-              <span class="tag">Google Play</span>
+              <span class="tag">Widget</span>
             </div>
 
             <div class="project-links">
+              <a class="pill pill-play" href="https://play.google.com/store/apps/details?id=turniaccessorio.ps" target="_blank" rel="noopener noreferrer">▶ Google Play</a>
               <a class="pill" href="guida-turni.html">
                 <svg aria-hidden="true"><use href="#i-book" /></svg>
                 <span data-i18n="linkGuide">Guida</span>
@@ -970,9 +975,10 @@
           </article>
 
           <article class="project-card diario">
-            <img class="app-icon" src="img/diario-auto.png" alt="Icona di Diario Auto" data-i18n-alt="altDiario" width="76" height="76" />
+            <img class="app-icon" src="img/diario-auto.svg" alt="Icona di Diario Auto" data-i18n-alt="altDiario" width="76" height="76" />
 
             <h3>Diario Auto</h3>
+            <p class="project-sub" data-i18n="diarioSub">Consumi e diagnostica OBD2</p>
 
             <p data-i18n="diarioDesc">
               Un'app per tenere sotto controllo manutenzioni, rifornimenti,
@@ -980,6 +986,7 @@
               Bluetooth e backup su Google Drive.
             </p>
 
+            <img class="app-shot" src="img/screenshot-diario-auto.svg" alt="Schermata di Diario Auto" data-i18n-alt="shotDiario" loading="lazy" />
             <div class="tags">
               <span class="tag">Android</span>
               <span class="tag" data-i18n="tagMaintenance">Manutenzione</span>
@@ -987,6 +994,7 @@
             </div>
 
             <div class="project-links">
+              <a class="pill pill-play" href="https://play.google.com/store/apps/details?id=com.micmax.diarioauto" target="_blank" rel="noopener noreferrer">▶ Google Play</a>
               <a class="pill" href="privacy-diario-auto.html" data-en-hash="#en">
                 <svg aria-hidden="true"><use href="#i-shield" /></svg>
                 Privacy
@@ -1047,7 +1055,7 @@
             puoi contattarmi direttamente via email.
           </p>
 
-          <a class="button button-primary" href="mailto:mic.max.1000@gmail.com">
+          <a class="button button-primary" href="mailto:creationstudioapp@gmail.com">
             <svg aria-hidden="true"><use href="#i-mail" /></svg>
             <span data-i18n="contactCta">Scrivimi una email</span>
           </a>
@@ -1055,6 +1063,12 @@
           <p class="email-address">
             <a href="mailto:creationstudioapp@gmail.com">creationstudioapp@gmail.com</a>
           </p>
+
+          <div class="social-links">
+            <a class="pill" href="https://www.instagram.com/creationstudioapp/" target="_blank" rel="noopener noreferrer">Instagram @creationstudioapp</a>
+            <a class="pill" href="https://www.facebook.com/share/1DnEVrN51w/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="pill" href="https://github.com/micmax1000-afk" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1068,7 +1082,7 @@
 
           <p data-i18n="privacyIntro">
             Informazioni sul trattamento dei dati personali nelle applicazioni
-            Schengen Days, Turni e Diario Auto.
+            StampDays, Turni e Diario Auto.
           </p>
         </div>
 
@@ -1086,12 +1100,12 @@
             <div class="policy-item">
               <img src="img/schengen.png" alt="" width="40" height="40" />
               <div>
-                <strong>Schengen Days</strong>
+                <strong>StampDays</strong>
                 <span><a href="privacy-schengen.html" data-en-hash="#en">Privacy policy</a></span>
               </div>
             </div>
             <div class="policy-item">
-              <img src="img/diario-auto.png" alt="" width="40" height="40" />
+              <img src="img/diario-auto.svg" alt="" width="40" height="40" />
               <div>
                 <strong>Diario Auto</strong>
                 <span>
@@ -1112,7 +1126,7 @@
           </p>
           <p>
             <strong>Email:</strong>
-            <a href="mailto: creationstudioapp@gmail.com">creationstudioapp@gmail.com</a>
+            <a href="mailto:creationstudioapp@gmail.com">creationstudioapp@gmail.com</a>
           </p>
 
           <h3><span>2.</span> <span data-i18n="p2t">Dati trattati</span></h3>
@@ -1194,7 +1208,7 @@
       <span>
         <a href="#privacy">Privacy Policy</a>
         ·
-        <a href="mailto: creationstudioapp@gmail.com" data-i18n="navContact">Contatti</a>
+        <a href="mailto:creationstudioapp@gmail.com" data-i18n="navContact">Contatti</a>
       </span>
     </div>
   </footer>
@@ -1203,8 +1217,8 @@
     (function () {
       // English texts. The Italian ones are the page's own content.
       var EN = {
-        pageTitle: "MicMax Apps | Android Projects",
-        pageDescription: "Portfolio of Android projects developed by MicMax: Schengen Days, Turni and Diario Auto.",
+        pageTitle: "Creation Studio App | Android Projects",
+        pageDescription: "Portfolio of Android projects developed by Creation Studio App: StampDays, Turni & Accessorio PS and Diario Auto.",
         backToTop: "Back to top",
         navProjects: "Projects",
         navAbout: "About me",
@@ -1218,11 +1232,17 @@
         phoneFolder: "My apps",
         projectsTitle: "Featured projects",
         projectsIntro: "Three apps born out of real-world needs: data stored on your phone, no compulsory accounts, and clear interfaces.",
-        altSchengen: "Schengen Days icon",
+        altSchengen: "StampDays icon",
+        shotStampDays: "StampDays screenshot",
+        shotTurni: "Turni & Accessorio PS screenshot",
+        shotDiario: "Diario Auto screenshot",
+        schengenSub: "Schengen 90/180 calculator",
+        turniSub: "Shifts, allowances and payslip",
+        diarioSub: "Fuel tracking and OBD2 diagnostics",
         altTurni: "Turni & Accessorio PS icon",
         altDiario: "Diario Auto icon",
-        schengenDesc: "An Android app to help you keep track of the number of days you have spent in the Schengen Area under the 90-day-in-180-day rule.",
-        turniDesc: "Colour-coded shifts, allowances and a simulated payslip for State Police staff. Calendar, voice dictation, deadlines, service notes, shift swaps with colleagues and vehicle management. Useful links to legislation and the ability to search laws on Normattiva. Reminders, widgets and export to Google Calendar. Data is stored on your phone.",
+        schengenDesc: "Track your days in the Schengen Area under the 90-in-180-day rule, simulate upcoming trips and export a PDF report.",
+        turniDesc: "Colour-coded shifts, calendar, deadlines, service notes and a simulated payslip for State Police staff. Data is stored on your phone.",
         turniNote: "App for Italian State Police staff: the guide and tables are available in Italian only.",
         diarioDesc: "An app to keep track of your vehicles’ servicing, refuelling, expenses and due dates, with OBD2 diagnostics via Bluetooth and backups to Google Drive.",
         tagDates: "Date calculation",
@@ -1242,7 +1262,7 @@
         contactCta: "Send me an email",
         eyebrowLegal: "Legal information",
         privacyTitle: "App privacy",
-        privacyIntro: "Information on the processing of personal data in the Schengen Days, Turni and Diario Auto apps.",
+        privacyIntro: "Information on the processing of personal data in the StampDays, Turni and Diario Auto apps.",
         privacyLead: "Full and detailed privacy policies for each individual app:",
         p1t: "Data controller",
         p1a: "The data controller is the owner and developer of the applications.",
