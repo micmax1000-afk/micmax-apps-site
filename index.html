@@ -57,6 +57,12 @@
       text-decoration: none;
     }
 
+    /* Keyboard focus: always visible, never shown on mouse click */
+    :where(a, button, summary):focus-visible {
+      outline: 3px solid var(--success);
+      outline-offset: 3px;
+    }
+
     img {
       display: block;
       max-width: 100%;
@@ -154,6 +160,36 @@
     .lang-switch button[aria-pressed="true"] {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: white;
+    }
+
+    /* ---------- Mobile menu toggle ---------- */
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Show the close icon while the menu is open */
+    .menu-toggle .icon-close,
+    .menu-toggle[aria-expanded="true"] .icon-open {
+      display: none;
+    }
+
+    .menu-toggle[aria-expanded="true"] .icon-close {
+      display: block;
     }
 
     /* ---------- Hero ---------- */
@@ -700,8 +736,52 @@
     }
 
     @media (max-width: 800px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      /* Collapsed navigation panel, opened by the toggle button */
       nav {
-        display: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 8px 20px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--background);
+        box-shadow: 0 24px 40px rgba(0, 0, 0, 0.35);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      }
+
+      header.menu-open nav {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Comfortable 48px touch targets */
+      nav a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        color: var(--text);
+        font-size: 1rem;
+      }
+
+      nav a:last-child {
+        border-bottom: 0;
       }
 
       .hero,
@@ -727,6 +807,15 @@
     @media (max-width: 480px) {
       .container {
         width: calc(100% - 32px);
+      }
+
+      .brand {
+        font-size: 0.95rem;
+      }
+
+      .lang-switch button {
+        min-width: 36px;
+        padding: 5px 8px;
       }
 
       h1 {
@@ -755,6 +844,13 @@
       .about-box,
       .project-card {
         padding: 24px;
+      }
+    }
+
+    /* Very small phones: keep only the logo so the header still fits */
+    @media (max-width: 399px) {
+      .brand span {
+        display: none;
       }
     }
 
@@ -787,6 +883,8 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm5 16h.01"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   </svg>
 
   <header>
@@ -797,7 +895,12 @@
       </a>
 
       <div class="nav-right">
-        <nav aria-label="Navigazione principale">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Apri menu">
+          <svg class="icon-open" aria-hidden="true"><use href="#i-menu" /></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+
+        <nav id="main-nav" aria-label="Navigazione principale" data-i18n-aria="mainNav">
           <a href="#progetti" data-i18n="navProjects">Progetti</a>
           <a href="#chi-sono" data-i18n="navAbout">Chi sono</a>
           <a href="#contatti" data-i18n="navContact">Contatti</a>
@@ -1220,6 +1323,7 @@
         pageTitle: "Creation Studio App | Android Projects",
         pageDescription: "Portfolio of Android projects developed by Creation Studio App: StampDays, Turni & Accessorio PS and Diario Auto.",
         backToTop: "Back to top",
+        mainNav: "Main navigation",
         navProjects: "Projects",
         navAbout: "About me",
         navContact: "Contact",
@@ -1356,6 +1460,7 @@
           b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
         });
 
+        updateMenuLabel();
         updateDate(lang);
       }
 
@@ -1379,6 +1484,61 @@
           history.replaceState(null, "", url);
           apply(lang);
         });
+      });
+
+      // ---------- Mobile menu ----------
+      var header = document.querySelector("header");
+      var menuToggle = document.querySelector(".menu-toggle");
+      var mainNav = document.getElementById("main-nav");
+      var menuLabels = {
+        it: { open: "Apri menu", close: "Chiudi menu" },
+        en: { open: "Open menu", close: "Close menu" }
+      };
+
+      function isMenuOpen() {
+        return menuToggle.getAttribute("aria-expanded") === "true";
+      }
+
+      function updateMenuLabel() {
+        var labels = menuLabels[document.documentElement.lang] || menuLabels.it;
+        menuToggle.setAttribute("aria-label", isMenuOpen() ? labels.close : labels.open);
+      }
+
+      function setMenu(open, returnFocus) {
+        header.classList.toggle("menu-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        updateMenuLabel();
+        // When the menu closes, the links become invisible: keep keyboard
+        // focus on the visible toggle button instead of losing it.
+        // The timeout runs after the in-page anchor navigation, which would
+        // otherwise move focus to <body>.
+        if (!open && returnFocus) {
+          setTimeout(function () {
+            menuToggle.focus({ preventScroll: true });
+          }, 0);
+        }
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenu(!isMenuOpen(), false);
+      });
+
+      mainNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenu(false, true);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isMenuOpen()) setMenu(false, true);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (isMenuOpen() && !header.contains(e.target)) setMenu(false, false);
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 800 && isMenuOpen()) setMenu(false, false);
       });
 
       apply(initialLang());
