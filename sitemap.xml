@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://micmax-apps.netlify.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://micmax-apps.netlify.app/guida-turni.html</loc><priority>0.7</priority></url>
+  <url><loc>https://micmax-apps.netlify.app/tabelle-turni.html</loc><priority>0.7</priority></url>
+  <url><loc>https://micmax-apps.netlify.app/privacy-diario-auto.html</loc><priority>0.4</priority></url>
+  <url><loc>https://micmax-apps.netlify.app/privacy-schengen.html</loc><priority>0.4</priority></url>
+  <url><loc>https://micmax-apps.netlify.app/privacy-turni.html</loc><priority>0.4</priority></url>
+  <url><loc>https://micmax-apps.netlify.app/termini-diario-auto.html</loc><priority>0.4</priority></url>
+</urlset>

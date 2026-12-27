@@ -4,11 +4,23 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacy Policy — Diario Auto</title>
+<meta name="description" content="Informativa privacy di Diario Auto: dati locali, diagnostica OBD2, servizi esterni e backup Google Drive." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="it_IT" />
+<meta property="og:title" content="Privacy Policy — Diario Auto" />
+<meta property="og:description" content="Informativa privacy di Diario Auto: dati locali, diagnostica OBD2, servizi esterni e backup Google Drive." />
+<meta property="og:url" content="https://micmax-apps.netlify.app/privacy-diario-auto.html" />
+<meta property="og:image" content="https://micmax-apps.netlify.app/img/logo-creation-studio.svg" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://micmax-apps.netlify.app/privacy-diario-auto.html" />
+
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; line-height: 1.6; color: #1a1a1a; background: #faf8f3; }
   h1 { font-size: 1.8rem; }
   h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 2px solid #f5901f; padding-bottom: 0.3rem; }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1rem 0; }
+  .table-wrap table { min-width: 620px; margin: 0; }
   th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; vertical-align: top; }
   th { background: #171c22; color: white; }
   a { color: #c9701a; }
@@ -52,7 +64,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a
 <p><strong>Backup automatico</strong>: dopo che hai fatto almeno un backup manuale su Google Drive, l'app carica da sola una nuova copia sul tuo Drive con la frequenza che scegli (dopo ogni modifica, ogni giorno o ogni settimana), solo se i dati sono cambiati e sei connesso a internet. Usa lo stesso accesso Google che hai già autorizzato, senza chiederti nulla. Aggiunge un file su Drive e non modifica mai i dati sul telefono. Se i dati sul telefono risultano molto meno dell'ultimo backup (per esempio dopo una cancellazione accidentale), il backup automatico si ferma per non sostituire i backup buoni. Puoi disattivarlo in qualsiasi momento dalla sezione Backup dell'app.</p>
 <h2>Servizi esterni contattati durante l'uso</h2>
 <p>Alcune funzionalità dell'app contattano servizi di terze parti. Questi servizi ricevono solo le informazioni strettamente necessarie alla funzione richiesta, non il resto dei tuoi dati:</p>
-<table>
+<div class="table-wrap" role="region" aria-label="Servizi esterni e dati inviati" tabindex="0"><table>
 <tr><th>Funzione</th><th>Servizio contattato</th><th>Cosa viene inviato</th></tr>
 <tr><td>Ricerca indirizzi (tragitto casa-lavoro)</td><td>Nominatim (nominatim.openstreetmap.org)</td><td>Testo dell'indirizzo cercato</td></tr>
 <tr><td>Calcolo percorso tragitto casa-lavoro</td><td>OSRM (router.project-osrm.org)</td><td>Coordinate di partenza e destinazione</td></tr>
@@ -61,7 +73,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a
 <tr><td>Mappa dei distributori</td><td>OpenFreeMap (tiles.openfreemap.org), dati OpenStreetMap</td><td>Le richieste delle porzioni di mappa della zona che stai guardando, come per qualsiasi mappa online</td></tr>
 <tr><td>Rifornimento a voce (solo con l'app in italiano)</td><td>Servizio di riconoscimento vocale di Android (di solito Google)</td><td>La tua voce, solo mentre il microfono è attivo: il servizio vocale del telefono la trasforma in testo e può elaborarla sui server di Google secondo la <a href="https://policies.google.com/privacy">Privacy Policy di Google</a>. Diario Auto riceve solo il testo, non registra e non salva l'audio.</td></tr>
 <tr><td>Backup su Google Drive, manuale o automatico (funzione opzionale, da attivare tu)</td><td>Google (accesso Google + Google Drive API)</td><td>Il tuo indirizzo email Google, usato solo per identificare l'accesso, e il contenuto del backup. L'app può vedere e gestire <strong>solo i file che crea lei stessa</strong> su Drive (permesso "drive.file"), mai il resto del tuo Drive. Dopo ogni salvataggio l'app tiene gli ultimi 5 backup (manuali e automatici insieme) e sposta i più vecchi nel cestino di Drive, da cui puoi recuperarli per 30 giorni. I dati vanno direttamente dal tuo dispositivo a Google: lo sviluppatore non li riceve. Gestito secondo la <a href="https://policies.google.com/privacy">Privacy Policy di Google</a>.</td></tr>
-</table>
+</table></div>
 <p>Le funzioni base dell'app (registro rifornimenti, manutenzioni, scadenze, spese) funzionano anche senza connessione.</p>
 <p>L'uso e il trasferimento delle informazioni ricevute dalle API di Google rispetta la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, inclusi i requisiti di Limited Use. I dati ricevuti da Google servono solo a salvare e ripristinare il tuo backup: non vengono usati per pubblicità né condivisi con terzi.</p>
 <h2>Permessi del dispositivo richiesti</h2>
@@ -111,7 +123,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a
 <p><strong>Automatic backup</strong>: once you’ve made at least one manual backup to Google Drive, the app automatically uploads a new copy to your Drive at the frequency you choose (after every change, every day or every week), provided that your data has changed and you’re connected to the internet. It uses the Google access you have already authorized, without asking you anything. It adds a file on Drive and never changes the data on your phone. If the data on your phone is much less than in the last backup (for example after an accidental deletion), the automatic backup stops so that it does not replace your good backups. You can turn it off at any time in the app's Backup section.</p>
 <h2>External services contacted during use</h2>
 <p>Some features of the app contact third-party services. These services only receive the information strictly needed for the requested feature, not the rest of your data:</p>
-<table>
+<div class="table-wrap" role="region" aria-label="External services and data sent" tabindex="0"><table>
 <tr><th>Feature</th><th>Service contacted</th><th>What is sent</th></tr>
 <tr><td>Address search (home-to-work commute)</td><td>Nominatim (nominatim.openstreetmap.org)</td><td>The text of the address you search for</td></tr>
 <tr><td>Commute route calculation</td><td>OSRM (router.project-osrm.org)</td><td>Start and destination coordinates</td></tr>
@@ -120,7 +132,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a
 <tr><td>Fuel station map</td><td>OpenFreeMap (tiles.openfreemap.org), OpenStreetMap data</td><td>Requests for the map tiles of the area you are viewing, as with any online map</td></tr>
 <tr><td>Voice refuel entry (only with the app in Italian)</td><td>Android speech recognition service (usually Google)</td><td>Your voice, only while the microphone is on: the phone's speech service turns it into text and may process it on Google's servers according to <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. Diario Auto only receives the text; it does not record or store the audio.</td></tr>
 <tr><td>Google Drive backup, manual or automatic (optional feature, you turn it on)</td><td>Google (Google sign-in + Google Drive API)</td><td>Your Google email address, used only to identify the sign-in, and the content of the backup. The app can see and manage <strong>only the files it creates itself</strong> on Drive ("drive.file" permission), never the rest of your Drive. After each save the app keeps the last 5 backups (manual and automatic together) and moves older ones to the Drive trash, where you can recover them for 30 days. Data goes directly from your device to Google: the developer does not receive it. Handled according to <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</td></tr>
-</table>
+</table></div>
 <p>The app's basic features (refuel log, maintenance, deadlines, expenses) also work offline.</p>
 <p>The use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Data received from Google is used only to save and restore your backup: it is not used for advertising and not shared with third parties.</p>
 <h2>Device permissions requested</h2>
